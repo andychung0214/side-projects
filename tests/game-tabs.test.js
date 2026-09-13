@@ -30,14 +30,14 @@ test("遊戲頁籤面板只包含所屬遊戲連結", () => {
   });
 
   assert.match(panelRanges[0], /數字偵探社|圖形規律王|色彩調律所|平衡庭|記憶庭院|月影九宮/);
-  assert.doesNotMatch(panelRanges[0], /櫻花算術社|祭典賓果|木間拉密/);
+  assert.doesNotMatch(panelRanges[0], /櫻花算術社|祭典賓果|木間拉密|墨間牌社|半刻牌室/);
   assert.match(panelRanges[1], /櫻花算術社|形算小工房/);
   assert.doesNotMatch(panelRanges[1], /數字偵探社|小博士探險所/);
   assert.match(panelRanges[2], /墨金字句|字字成章|旗語旅箋|尋國誌|小博士探險所/);
   assert.doesNotMatch(panelRanges[2], /祭典賓果|木間拉密|櫻花算術社/);
   assert.match(panelRanges[3], /祭典賓果|紙翼巡遊/);
-  assert.doesNotMatch(panelRanges[3], /數字偵探社|木間拉密/);
-  assert.match(panelRanges[4], /木間拉密|木漏日三子棋|三目之間/);
+  assert.doesNotMatch(panelRanges[3], /數字偵探社|木間拉密|墨間牌社|半刻牌室/);
+  assert.match(panelRanges[4], /木間拉密|墨間牌社|半刻牌室|木漏日三子棋|三目之間/);
   assert.doesNotMatch(panelRanges[4], /祭典賓果|小博士探險所/);
 });
 

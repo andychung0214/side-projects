@@ -18,11 +18,13 @@ test("包含四個入口分類", () => {
   assert.deepEqual(PROJECT_CATEGORIES.map((category) => category.title), ["親子益智遊戲廳", "實用工具研究所", "作品集", "數據報表分類"]);
 });
 
-test("包含 31 個指定專案與正確網址", () => {
-  assert.equal(PROJECTS.length, 31);
+test("包含 34 個指定專案與正確網址", () => {
+  assert.equal(PROJECTS.length, 34);
   assert.deepEqual(PROJECTS.map((project) => project.name), [
     "祭典賓果",
     "木間拉密",
+    "墨間牌社",
+    "半刻牌室",
     "墨金字句",
     "櫻花算術社",
     "形算小工房",
@@ -45,6 +47,7 @@ test("包含 31 個指定專案與正確網址", () => {
     "台前桌球研習所",
     "曆見顧問案卷",
     "月下冷梗旅店",
+    "秤心育兒指南",
     "安暮恆生活",
     "A & M Blog",
     "個人履歷",
@@ -56,6 +59,8 @@ test("包含 31 個指定專案與正確網址", () => {
   assert.deepEqual(PROJECTS.map((project) => project.url), [
     "https://game.crownchung.tw/crown-bingo/",
     "https://game.crownchung.tw/woodland-rummikub/",
+    "https://game.crownchung.tw/sumi-club/",
+    "https://game.crownchung.tw/felt-and-fortune/",
     "https://game.crownchung.tw/mojin-stage/",
     "https://game.crownchung.tw/sakura-math-club/",
     "https://game.crownchung.tw/shape-sum-atelier/",
@@ -78,6 +83,7 @@ test("包含 31 個指定專案與正確網址", () => {
     "https://tool.crownchung.tw/tableside/",
     "https://tool.crownchung.tw/koyomi-consult/",
     "https://tool.crownchung.tw/moonlit-punchline/",
+    "https://tool.crownchung.tw/libra-family-compass",
     "https://shop.crownchung.tw/",
     "https://www.crownchung.tw/",
     "https://portfolio.crownchung.tw",
@@ -93,7 +99,7 @@ test("資料 ID、分類與網址格式有效", () => {
   assert.equal(new Set(PROJECTS.map((project) => project.id)).size, PROJECTS.length);
 });
 
-test("18 個遊戲連結分配至指定頁籤", () => {
+test("20 個遊戲連結分配至指定頁籤", () => {
   const gameTabByName = Object.fromEntries(
     PROJECTS
       .filter((project) => project.category === "game")
@@ -103,6 +109,8 @@ test("18 個遊戲連結分配至指定頁籤", () => {
   assert.deepEqual(gameTabByName, {
     "祭典賓果": "family",
     "木間拉密": "board",
+    "墨間牌社": "board",
+    "半刻牌室": "board",
     "墨金字句": "knowledge",
     "櫻花算術社": "math",
     "形算小工房": "math",

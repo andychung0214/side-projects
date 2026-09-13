@@ -29,6 +29,20 @@ export const PROJECTS = Object.freeze([
     url: "https://game.crownchung.tw/woodland-rummikub/",
   },
   {
+    id: "sumi-club",
+    category: "game",
+    tab: "board",
+    name: "墨間牌社",
+    url: "https://game.crownchung.tw/sumi-club/",
+  },
+  {
+    id: "felt-and-fortune",
+    category: "game",
+    tab: "board",
+    name: "半刻牌室",
+    url: "https://game.crownchung.tw/felt-and-fortune/",
+  },
+  {
     id: "mojin-stage",
     category: "game",
     tab: "knowledge",
@@ -175,6 +189,12 @@ export const PROJECTS = Object.freeze([
     category: "tool",
     name: "月下冷梗旅店",
     url: "https://tool.crownchung.tw/moonlit-punchline/",
+  },
+  {
+    id: "libra-family-compass",
+    category: "tool",
+    name: "秤心育兒指南",
+    url: "https://tool.crownchung.tw/libra-family-compass",
   },
   {
     id: "an-mu-heng-life",
