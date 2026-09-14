@@ -13,6 +13,15 @@ export const GAME_TABS = Object.freeze([
   { id: "board", label: "桌遊" },
 ]);
 
+export const TOOL_TABS = Object.freeze([
+  { id: "bicycle", label: "自転車" },
+]);
+
+export const CATEGORY_TABS = Object.freeze({
+  game: GAME_TABS,
+  tool: TOOL_TABS,
+});
+
 export const PROJECTS = Object.freeze([
   {
     id: "crown-bingo",
@@ -157,8 +166,16 @@ export const PROJECTS = Object.freeze([
   {
     id: "crown-ride-atlas",
     category: "tool",
+    tab: "bicycle",
     name: "狂輪誌",
     url: "https://tool.crownchung.tw/crown-ride-atlas/#/home",
+  },
+  {
+    id: "velo-atelier",
+    category: "tool",
+    tab: "bicycle",
+    name: "疾輪工房",
+    url: "https://game.crownchung.tw/velo-atelier/",
   },
   {
     id: "paper-flight-atlas",
@@ -195,6 +212,12 @@ export const PROJECTS = Object.freeze([
     category: "tool",
     name: "秤心育兒指南",
     url: "https://tool.crownchung.tw/libra-family-compass",
+  },
+  {
+    id: "mawari-atelier",
+    category: "tool",
+    name: "迴身衣研所",
+    url: "https://tool.crownchung.tw/mawari-atelier/",
   },
   {
     id: "an-mu-heng-life",
@@ -244,7 +267,7 @@ function isNonEmptyString(value) {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-export function validateProjectData(categories, projects, gameTabs = GAME_TABS) {
+export function validateProjectData(categories, projects, gameTabs = GAME_TABS, categoryTabs = CATEGORY_TABS) {
   if (!Array.isArray(categories) || categories.length === 0) {
     throw new Error("至少需要一個專案分類。");
   }
@@ -275,6 +298,13 @@ export function validateProjectData(categories, projects, gameTabs = GAME_TABS) 
     gameTabIds.add(tab.id);
   }
 
+  const categoryTabIds = new Map(
+    Object.entries(categoryTabs ?? {}).map(([categoryId, tabs]) => [
+      categoryId,
+      new Set((tabs ?? []).map((tab) => tab.id)),
+    ]),
+  );
+
   if (!Array.isArray(projects) || projects.length === 0) {
     throw new Error("至少需要一個 side project 連結。");
   }
@@ -292,6 +322,12 @@ export function validateProjectData(categories, projects, gameTabs = GAME_TABS) 
     }
     if (project.category === "game" && !gameTabIds.has(project.tab)) {
       throw new Error(`遊戲專案使用不存在的頁籤：${project.tab}`);
+    }
+    if (project.category !== "game" && project.tab !== undefined) {
+      const tabIds = categoryTabIds.get(project.category);
+      if (!tabIds?.has(project.tab)) {
+        throw new Error(`專案使用不存在的頁籤：${project.tab}`);
+      }
     }
     if (!project.url.startsWith("https://")) {
       throw new Error(`專案網址必須使用 HTTPS：${project.url}`);

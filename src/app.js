@@ -1,4 +1,4 @@
-import { GAME_TABS, PROJECT_CATEGORIES, PROJECTS } from "./data/projects.js";
+import { CATEGORY_TABS, PROJECT_CATEGORIES, PROJECTS } from "./data/projects.js";
 
 const HTML_ESCAPE_MAP = Object.freeze({
   "&": "&amp;",
@@ -37,27 +37,48 @@ function renderProjectCard(project, index, category) {
     </a>`;
 }
 
-function renderGameTabs() {
+function renderCategoryTabs(category) {
+  const tabs = CATEGORY_TABS[category.id] ?? [];
+  const isGame = category.id === "game";
+  const tabsClass = isGame ? "game-tabs" : "category-tabs";
+  const tabClass = isGame ? "game-tab" : "category-tab";
+
   return `
-        <div class="game-tabs" data-game-tabs role="tablist" aria-label="親子益智遊戲廳遊戲頁籤">
-          ${GAME_TABS.map((tab, index) => `
-            <button class="game-tab" type="button" role="tab" id="game-tab-${escapeHtml(tab.id)}" data-game-tab="${escapeHtml(tab.id)}" aria-controls="game-panel-${escapeHtml(tab.id)}" aria-selected="${index === 0}" tabindex="${index === 0 ? "0" : "-1"}">${escapeHtml(tab.label)}</button>`).join("")}
+        <div class="${tabsClass}" data-category-tabs="${escapeHtml(category.id)}"${isGame ? " data-game-tabs" : ""} role="tablist" aria-label="${escapeHtml(category.label)}${isGame ? "遊戲" : ""}頁籤">
+          ${tabs.map((tab, index) => `
+            <button class="${tabClass}" type="button" role="tab" id="${escapeHtml(category.id)}-tab-${escapeHtml(tab.id)}" data-category-tab="${escapeHtml(category.id)}:${escapeHtml(tab.id)}"${isGame ? ` data-game-tab="${escapeHtml(tab.id)}"` : ""} aria-controls="${escapeHtml(category.id)}-panel-${escapeHtml(tab.id)}" aria-selected="${index === 0}" tabindex="${index === 0 ? "0" : "-1"}">${escapeHtml(tab.label)}</button>`).join("")}
         </div>`;
 }
 
-function renderGamePanels(categoryProjects) {
+function renderCategoryPanels(category, categoryProjects) {
   const projectIndexById = new Map(categoryProjects.map((project, index) => [project.id, index]));
+  const tabs = CATEGORY_TABS[category.id] ?? [];
+  const isGame = category.id === "game";
+  const panelClass = isGame ? "game-tab-panel" : "category-tab-panel";
 
-  return GAME_TABS.map((tab, index) => {
+  return tabs.map((tab, index) => {
     const tabProjects = categoryProjects.filter((project) => project.tab === tab.id);
     const isActive = index === 0;
     return `
-        <div class="game-tab-panel" data-game-panel="${escapeHtml(tab.id)}" id="game-panel-${escapeHtml(tab.id)}" role="tabpanel" aria-labelledby="game-tab-${escapeHtml(tab.id)}" tabindex="0"${isActive ? "" : " hidden"}>
+        <div class="${panelClass}" data-category-panel="${escapeHtml(category.id)}:${escapeHtml(tab.id)}"${isGame ? ` data-game-panel="${escapeHtml(tab.id)}"` : ""} id="${escapeHtml(category.id)}-panel-${escapeHtml(tab.id)}" role="tabpanel" aria-labelledby="${escapeHtml(category.id)}-tab-${escapeHtml(tab.id)}" tabindex="0"${isActive ? "" : " hidden"}>
           <div class="project-grid">
-            ${tabProjects.map((project) => renderProjectCard(project, projectIndexById.get(project.id), { id: "game" })).join("")}
+            ${tabProjects.map((project) => renderProjectCard(project, projectIndexById.get(project.id), category)).join("")}
           </div>
         </div>`;
   }).join("");
+}
+
+function renderUngroupedProjects(category, categoryProjects) {
+  const ungroupedProjects = categoryProjects.filter((project) => project.tab === undefined);
+  if (ungroupedProjects.length === 0) return "";
+
+  const projectIndexById = new Map(categoryProjects.map((project, index) => [project.id, index]));
+  return `
+        <div class="untabbed-projects" data-ungrouped-projects="${escapeHtml(category.id)}">
+          <div class="project-grid">
+            ${ungroupedProjects.map((project) => renderProjectCard(project, projectIndexById.get(project.id), category)).join("")}
+          </div>
+        </div>`;
 }
 
 export function renderProjectSections(categories, projects) {
@@ -72,8 +93,8 @@ export function renderProjectSections(categories, projects) {
           </div>
           <p class="section-caption">${escapeHtml(category.title)}<br>${String(categoryProjects.length).padStart(2, "0")} LINKS</p>
         </div>
-        ${category.id === "game"
-          ? `${renderGameTabs()}${renderGamePanels(categoryProjects)}`
+        ${CATEGORY_TABS[category.id]?.length
+          ? `${renderCategoryTabs(category)}${renderCategoryPanels(category, categoryProjects)}${renderUngroupedProjects(category, categoryProjects)}`
           : `<div class="project-grid">
           ${categoryProjects.map((project, index) => renderProjectCard(project, index, category)).join("")}
         </div>`}
@@ -81,26 +102,21 @@ export function renderProjectSections(categories, projects) {
   }).join("");
 }
 
-export function initGameTabs(rootRef = globalThis.document) {
-  const tabList = rootRef?.querySelector?.("[data-game-tabs]");
-  if (!tabList) return false;
-
-  const tabs = [...tabList.querySelectorAll('[role="tab"]')];
-  const panels = [...rootRef.querySelectorAll("[data-game-panel]")];
+function initTabGroup(tabs, panels, getTabId, getPanelId) {
   const activateTab = (tabId, moveFocus = false) => {
     tabs.forEach((tab) => {
-      const isActive = tab.getAttribute("data-game-tab") === tabId;
+      const isActive = getTabId(tab) === tabId;
       tab.setAttribute("aria-selected", String(isActive));
       tab.setAttribute("tabindex", isActive ? "0" : "-1");
     });
     panels.forEach((panel) => {
-      panel.hidden = panel.getAttribute("data-game-panel") !== tabId;
+      panel.hidden = getPanelId(panel) !== tabId;
     });
-    if (moveFocus) tabs.find((tab) => tab.getAttribute("data-game-tab") === tabId)?.focus();
+    if (moveFocus) tabs.find((tab) => getTabId(tab) === tabId)?.focus();
   };
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => activateTab(tab.getAttribute("data-game-tab")));
+    tab.addEventListener("click", () => activateTab(getTabId(tab)));
     tab.addEventListener("keydown", (event) => {
       let nextIndex = index;
       if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % tabs.length;
@@ -109,8 +125,31 @@ export function initGameTabs(rootRef = globalThis.document) {
       if (event.key === "End") nextIndex = tabs.length - 1;
       if (nextIndex === index) return;
       event.preventDefault();
-      activateTab(tabs[nextIndex].getAttribute("data-game-tab"), true);
+      activateTab(getTabId(tabs[nextIndex]), true);
     });
+  });
+}
+
+export function initGameTabs(rootRef = globalThis.document) {
+  const tabList = rootRef?.querySelector?.("[data-game-tabs]");
+  if (!tabList) return false;
+
+  const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+  const panels = [...rootRef.querySelectorAll("[data-game-panel]")];
+  initTabGroup(tabs, panels, (tab) => tab.getAttribute("data-game-tab"), (panel) => panel.getAttribute("data-game-panel"));
+  return true;
+}
+
+export function initCategoryTabs(rootRef = globalThis.document) {
+  const tabLists = rootRef?.querySelectorAll ? [...rootRef.querySelectorAll("[data-category-tabs]")] : [];
+  if (tabLists.length === 0) return false;
+
+  const allPanels = rootRef?.querySelectorAll ? [...rootRef.querySelectorAll("[data-category-panel]")] : [];
+  tabLists.forEach((tabList) => {
+    const categoryId = tabList.getAttribute("data-category-tabs");
+    const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+    const panels = allPanels.filter((panel) => panel.getAttribute("data-category-panel")?.startsWith(`${categoryId}:`));
+    initTabGroup(tabs, panels, (tab) => tab.getAttribute("data-category-tab"), (panel) => panel.getAttribute("data-category-panel"));
   });
 
   return true;
@@ -123,7 +162,7 @@ export function initProjectDirectory(documentRef = globalThis.document) {
 
   categoryNav.innerHTML = renderCategoryNav(PROJECT_CATEGORIES);
   projectDirectory.innerHTML = renderProjectSections(PROJECT_CATEGORIES, PROJECTS);
-  initGameTabs(projectDirectory);
+  initCategoryTabs(projectDirectory);
   return true;
 }
 

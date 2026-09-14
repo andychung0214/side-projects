@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   GAME_TABS,
+  TOOL_TABS,
   PROJECT_CATEGORIES,
   PROJECTS,
   validateProjectData,
@@ -12,14 +13,19 @@ test("遊戲頁籤順序固定", () => {
   assert.deepEqual(GAME_TABS.map((tab) => tab.label), ["益智挑戰", "數學遊戲", "知識挑戰", "家庭團康", "桌遊"]);
 });
 
+test("工具頁籤順序固定", () => {
+  assert.deepEqual(TOOL_TABS.map((tab) => tab.id), ["bicycle"]);
+  assert.deepEqual(TOOL_TABS.map((tab) => tab.label), ["自転車"]);
+});
+
 test("包含四個入口分類", () => {
   assert.deepEqual(PROJECT_CATEGORIES.map((category) => category.id), ["game", "tool", "portfolio", "reports"]);
   assert.deepEqual(PROJECT_CATEGORIES.map((category) => category.label), ["親子益智遊戲廳", "實用工具研究所", "作品集", "數據報表分類"]);
   assert.deepEqual(PROJECT_CATEGORIES.map((category) => category.title), ["親子益智遊戲廳", "實用工具研究所", "作品集", "數據報表分類"]);
 });
 
-test("包含 34 個指定專案與正確網址", () => {
-  assert.equal(PROJECTS.length, 34);
+test("包含 36 個指定專案與正確網址", () => {
+  assert.equal(PROJECTS.length, 36);
   assert.deepEqual(PROJECTS.map((project) => project.name), [
     "祭典賓果",
     "木間拉密",
@@ -42,12 +48,14 @@ test("包含 34 個指定專案與正確網址", () => {
     "小博士探險所",
     "月影九宮",
     "狂輪誌",
+    "疾輪工房",
     "紙翼圖鑑",
     "去背",
     "台前桌球研習所",
     "曆見顧問案卷",
     "月下冷梗旅店",
     "秤心育兒指南",
+    "迴身衣研所",
     "安暮恆生活",
     "A & M Blog",
     "個人履歷",
@@ -78,12 +86,14 @@ test("包含 34 個指定專案與正確網址", () => {
     "https://game.crownchung.tw/curiosity-atlas/",
     "https://game.crownchung.tw/tsukikage-sudoku/",
     "https://tool.crownchung.tw/crown-ride-atlas/#/home",
+    "https://game.crownchung.tw/velo-atelier/",
     "https://tool.crownchung.tw/paper-flight-atlas/",
     "https://tool.crownchung.tw/perfect-cut/",
     "https://tool.crownchung.tw/tableside/",
     "https://tool.crownchung.tw/koyomi-consult/",
     "https://tool.crownchung.tw/moonlit-punchline/",
     "https://tool.crownchung.tw/libra-family-compass",
+    "https://tool.crownchung.tw/mawari-atelier/",
     "https://shop.crownchung.tw/",
     "https://www.crownchung.tw/",
     "https://portfolio.crownchung.tw",
@@ -128,4 +138,18 @@ test("20 個遊戲連結分配至指定頁籤", () => {
     "小博士探險所": "knowledge",
     "月影九宮": "puzzle",
   });
+});
+
+test("工具連結依需求分配頁籤或保留未分頁", () => {
+  const toolTabByName = Object.fromEntries(
+    PROJECTS
+      .filter((project) => project.category === "tool" && project.tab)
+      .map((project) => [project.name, project.tab]),
+  );
+
+  assert.deepEqual(toolTabByName, {
+    "狂輪誌": "bicycle",
+    "疾輪工房": "bicycle",
+  });
+  assert.equal(PROJECTS.find((project) => project.name === "迴身衣研所")?.tab, undefined);
 });

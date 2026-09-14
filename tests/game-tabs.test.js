@@ -6,8 +6,8 @@ import { PROJECT_CATEGORIES, PROJECTS } from "../src/data/projects.js";
 const rendered = renderProjectSections(PROJECT_CATEGORIES, PROJECTS);
 
 test("親子益智遊戲廳產生五個可存取頁籤與面板", () => {
-  assert.equal((rendered.match(/role="tab"/g) ?? []).length, 5);
-  assert.equal((rendered.match(/role="tabpanel"/g) ?? []).length, 5);
+  assert.equal((rendered.match(/data-game-tab="/g) ?? []).length, 5);
+  assert.equal((rendered.match(/data-game-panel="/g) ?? []).length, 5);
   assert.match(rendered, /role="tablist" aria-label="親子益智遊戲廳遊戲頁籤"/);
 
   for (const tabId of ["puzzle", "math", "knowledge", "family", "board"]) {

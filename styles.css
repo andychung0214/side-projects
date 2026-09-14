@@ -321,7 +321,8 @@ main {
   text-align: right;
 }
 
-.game-tabs {
+.game-tabs,
+.category-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -329,7 +330,8 @@ main {
   border-bottom: 1px solid var(--line);
 }
 
-.game-tab {
+.game-tab,
+.category-tab {
   flex: 1 1 8rem;
   min-width: min(100%, 8rem);
   padding: 0.7rem 0.8rem;
@@ -345,13 +347,16 @@ main {
 }
 
 .game-tab:hover,
-.game-tab[aria-selected="true"] {
+.game-tab[aria-selected="true"],
+.category-tab:hover,
+.category-tab[aria-selected="true"] {
   border-color: var(--ink);
   color: var(--paper-light);
   background: var(--ink);
 }
 
-.game-tab-panel[hidden] {
+.game-tab-panel[hidden],
+.category-tab-panel[hidden] {
   display: none;
 }
 
