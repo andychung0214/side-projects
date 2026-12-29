@@ -12,6 +12,12 @@ test("包含日式紙張視覺 token", () => {
   assert.doesNotMatch(css, /--cinnabar\b/i);
 });
 
+test("用途簡介以易讀次要文字呈現", () => {
+  assert.match(css, /\.project-description\s*\{/);
+  assert.match(css, /\.project-description\s*\{[^}]*color:\s*var\(--ink-soft\)/s);
+  assert.match(css, /\.project-description\s*\{[^}]*line-height:\s*1\.55/s);
+});
+
 test("包含三個響應式區間與降低動態效果", () => {
   assert.ok((css.match(/@media/g) ?? []).length >= 3);
   assert.match(css, /prefers-reduced-motion\s*:\s*reduce/);

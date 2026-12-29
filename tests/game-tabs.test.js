@@ -4,13 +4,14 @@ import { initGameTabs, renderProjectSections } from "../src/app.js";
 import { PROJECT_CATEGORIES, PROJECTS } from "../src/data/projects.js";
 
 const rendered = renderProjectSections(PROJECT_CATEGORIES, PROJECTS);
+const gameTabIds = ["puzzle", "math", "knowledge", "family", "board", "action-racing", "rpg"];
 
-test("親子益智遊戲廳產生五個可存取頁籤與面板", () => {
-  assert.equal((rendered.match(/data-game-tab="/g) ?? []).length, 5);
-  assert.equal((rendered.match(/data-game-panel="/g) ?? []).length, 5);
+test("親子益智遊戲廳產生七個可存取頁籤與面板", () => {
+  assert.equal((rendered.match(/data-game-tab="/g) ?? []).length, 7);
+  assert.equal((rendered.match(/data-game-panel="/g) ?? []).length, 7);
   assert.match(rendered, /role="tablist" aria-label="親子益智遊戲廳遊戲頁籤"/);
 
-  for (const tabId of ["puzzle", "math", "knowledge", "family", "board"]) {
+  for (const tabId of gameTabIds) {
     assert.match(rendered, new RegExp(`data-game-tab="${tabId}"`));
     assert.match(rendered, new RegExp(`id="game-panel-${tabId}"`));
     assert.match(rendered, new RegExp(`aria-controls="game-panel-${tabId}"`));
@@ -21,7 +22,7 @@ test("親子益智遊戲廳產生五個可存取頁籤與面板", () => {
 });
 
 test("遊戲頁籤面板只包含所屬遊戲連結", () => {
-  const panelRanges = ["puzzle", "math", "knowledge", "family", "board"].map((tabId, index, tabIds) => {
+  const panelRanges = gameTabIds.map((tabId, index, tabIds) => {
     const start = rendered.indexOf(`id="game-panel-${tabId}"`);
     const nextStart = index < tabIds.length - 1
       ? rendered.indexOf(`id="game-panel-${tabIds[index + 1]}"`)
@@ -39,6 +40,30 @@ test("遊戲頁籤面板只包含所屬遊戲連結", () => {
   assert.doesNotMatch(panelRanges[3], /數字偵探社|木間拉密|墨間牌社|半刻牌室/);
   assert.match(panelRanges[4], /木間拉密|墨間牌社|半刻牌室|木漏日三子棋|三目之間/);
   assert.doesNotMatch(panelRanges[4], /祭典賓果|小博士探險所/);
+
+  for (const [panelIndex, names] of [
+    [3, ["Dodge Rush 熱鬥躲避球", "隱色 HideHue"]],
+    [5, ["辛亥巷戰", "朝日速遞", "峠・殘光"]],
+    [6, ["煙雨孤行", "星隕神域 Aetherfall"]],
+  ]) {
+    for (const name of names) {
+      const matchingPanels = panelRanges.filter((panel) => panel.includes(`<strong>${name}</strong>`));
+      assert.deepEqual(matchingPanels, [panelRanges[panelIndex]], name);
+    }
+  }
+});
+
+test("新增遊戲入口放在適合的頁籤", () => {
+  const knowledgePanelStart = rendered.indexOf('id="game-panel-knowledge"');
+  const familyPanelStart = rendered.indexOf('id="game-panel-family"');
+  const puzzlePanelStart = rendered.indexOf('id="game-panel-puzzle"');
+  const knowledgePanel = rendered.slice(knowledgePanelStart, familyPanelStart);
+  const puzzlePanel = rendered.slice(puzzlePanelStart, knowledgePanelStart);
+
+  assert.match(knowledgePanel, /言葉軌道/);
+  assert.match(knowledgePanel, /href="https:\/\/game\.crownchung\.tw\/kotoba-orbit\/"/);
+  assert.match(puzzlePanel, /九點以後/);
+  assert.match(puzzlePanel, /href="https:\/\/game\.crownchung\.tw\/sprint-after-nine\/"/);
 });
 
 class FakeTab {
@@ -85,8 +110,8 @@ class FakePanel {
 }
 
 test("遊戲頁籤支援點擊與鍵盤切換", () => {
-  const tabs = ["puzzle", "math", "knowledge", "family", "board"].map((tabId) => new FakeTab(tabId));
-  const panels = ["puzzle", "math", "knowledge", "family", "board"].map((tabId) => new FakePanel(tabId));
+  const tabs = gameTabIds.map((tabId) => new FakeTab(tabId));
+  const panels = gameTabIds.map((tabId) => new FakePanel(tabId));
   const tabList = {
     querySelectorAll: () => tabs,
   };
@@ -115,8 +140,9 @@ test("遊戲頁籤支援點擊與鍵盤切換", () => {
   assert.equal(panels[2].hidden, false);
 
   tabs[2].dispatch("keydown", { key: "End", preventDefault() {} });
-  assert.equal(tabs[4].getAttribute("aria-selected"), "true");
-  tabs[4].dispatch("keydown", { key: "Home", preventDefault() {} });
+  assert.equal(tabs[6].getAttribute("aria-selected"), "true");
+  assert.equal(panels[6].hidden, false);
+  tabs[6].dispatch("keydown", { key: "Home", preventDefault() {} });
   assert.equal(tabs[0].getAttribute("aria-selected"), "true");
   assert.equal(panels[0].hidden, false);
 });

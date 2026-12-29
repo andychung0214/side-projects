@@ -33,6 +33,7 @@ function renderProjectCard(project, index, category) {
       <span class="project-number">${String(index + 1).padStart(2, "0")}</span>
       <span class="project-kind">${escapeHtml(category.id.toUpperCase())}</span>
       <strong>${escapeHtml(project.name)}</strong>
+      <span class="project-description">${escapeHtml(project.description)}</span>
       <span class="project-arrow" aria-hidden="true">↗</span>
     </a>`;
 }

@@ -26,6 +26,11 @@ test("實用工具研究所的自転車頁籤只顯示兩個單車入口", () =>
   assert.match(toolSection, /自転車/);
   assert.match(bicyclePanel, /狂輪誌/);
   assert.match(bicyclePanel, /疾輪工房/);
-  assert.doesNotMatch(bicyclePanel, /迴身衣研所/);
-  assert.match(toolSection, /data-ungrouped-projects="tool"[\s\S]*迴身衣研所/);
+  assert.doesNotMatch(bicyclePanel, /紙翼圖鑑|去背|台前桌球研習所|曆見顧問案卷|月下冷梗旅店|秤心育兒指南|迴身衣研所/);
+
+  const ungroupedProjectsStart = toolSection.indexOf('data-ungrouped-projects="tool"');
+  const ungroupedProjects = toolSection.slice(ungroupedProjectsStart);
+  for (const name of ["紙翼圖鑑", "去背", "台前桌球研習所", "曆見顧問案卷", "月下冷梗旅店", "秤心育兒指南", "迴身衣研所"]) {
+    assert.match(ungroupedProjects, new RegExp(name));
+  }
 });

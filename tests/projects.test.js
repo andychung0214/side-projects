@@ -9,8 +9,8 @@ import {
 } from "../src/data/projects.js";
 
 test("遊戲頁籤順序固定", () => {
-  assert.deepEqual(GAME_TABS.map((tab) => tab.id), ["puzzle", "math", "knowledge", "family", "board"]);
-  assert.deepEqual(GAME_TABS.map((tab) => tab.label), ["益智挑戰", "數學遊戲", "知識挑戰", "家庭團康", "桌遊"]);
+  assert.deepEqual(GAME_TABS.map((tab) => tab.id), ["puzzle", "math", "knowledge", "family", "board", "action-racing", "rpg"]);
+  assert.deepEqual(GAME_TABS.map((tab) => tab.label), ["益智挑戰", "數學遊戲", "知識挑戰", "家庭團康", "桌遊", "動作與競速", "角色扮演"]);
 });
 
 test("工具頁籤順序固定", () => {
@@ -24,8 +24,8 @@ test("包含四個入口分類", () => {
   assert.deepEqual(PROJECT_CATEGORIES.map((category) => category.title), ["親子益智遊戲廳", "實用工具研究所", "作品集", "數據報表分類"]);
 });
 
-test("包含 36 個指定專案與正確網址", () => {
-  assert.equal(PROJECTS.length, 36);
+test("包含 46 個指定專案與正確網址", () => {
+  assert.equal(PROJECTS.length, 46);
   assert.deepEqual(PROJECTS.map((project) => project.name), [
     "祭典賓果",
     "木間拉密",
@@ -47,6 +47,15 @@ test("包含 36 個指定專案與正確網址", () => {
     "記憶庭院",
     "小博士探險所",
     "月影九宮",
+    "言葉軌道",
+    "九點以後",
+    "辛亥巷戰",
+    "朝日速遞",
+    "峠・殘光",
+    "煙雨孤行",
+    "Dodge Rush 熱鬥躲避球",
+    "隱色 HideHue",
+    "星隕神域 Aetherfall",
     "狂輪誌",
     "疾輪工房",
     "紙翼圖鑑",
@@ -62,6 +71,7 @@ test("包含 36 個指定專案與正確網址", () => {
     "後台",
     "森影歲月",
     "訂閱",
+    "大阪馬拉松3D回放",
     "稜光數據工房",
   ]);
   assert.deepEqual(PROJECTS.map((project) => project.url), [
@@ -85,6 +95,15 @@ test("包含 36 個指定專案與正確網址", () => {
     "https://game.crownchung.tw/memory-garden/",
     "https://game.crownchung.tw/curiosity-atlas/",
     "https://game.crownchung.tw/tsukikage-sudoku/",
+    "https://game.crownchung.tw/kotoba-orbit/",
+    "https://game.crownchung.tw/sprint-after-nine/",
+    "https://andychung0214.github.io/xinhai-alley-shift/",
+    "https://andychung0214.github.io/morning-dispatch/",
+    "https://andychung0214.github.io/touge-afterglow/",
+    "https://andychung0214.github.io/mistbound-jianghu/",
+    "https://andychung0214.github.io/dodge-rush/",
+    "https://andychung0214.github.io/hidehue/",
+    "https://andychung0214.github.io/aetherfall-rpg/",
     "https://tool.crownchung.tw/crown-ride-atlas/#/home",
     "https://game.crownchung.tw/velo-atelier/",
     "https://tool.crownchung.tw/paper-flight-atlas/",
@@ -100,6 +119,7 @@ test("包含 36 個指定專案與正確網址", () => {
     "https://admin.crownchung.tw/#/auth/login",
     "https://album.crownchung.tw/",
     "https://subscriptions.crownchung.tw/",
+    "https://andychung0214.github.io/osaka-run-2026/?v=3b49407",
     "https://tool.crownchung.tw/prism-foundry",
   ]);
 });
@@ -109,7 +129,19 @@ test("資料 ID、分類與網址格式有效", () => {
   assert.equal(new Set(PROJECTS.map((project) => project.id)).size, PROJECTS.length);
 });
 
-test("20 個遊戲連結分配至指定頁籤", () => {
+test("每個專案都包含用途說明", () => {
+  assert.equal(PROJECTS.every((project) => typeof project.description === "string" && project.description.trim().length > 0), true);
+});
+
+test("資料驗證拒絕空白用途說明", () => {
+  const projectWithoutDescription = { ...PROJECTS[0], description: "  " };
+  assert.throws(
+    () => validateProjectData(PROJECT_CATEGORIES, [projectWithoutDescription]),
+    /用途說明/,
+  );
+});
+
+test("29 個遊戲連結分配至指定頁籤", () => {
   const gameTabByName = Object.fromEntries(
     PROJECTS
       .filter((project) => project.category === "game")
@@ -137,6 +169,15 @@ test("20 個遊戲連結分配至指定頁籤", () => {
     "記憶庭院": "puzzle",
     "小博士探險所": "knowledge",
     "月影九宮": "puzzle",
+    "言葉軌道": "knowledge",
+    "九點以後": "puzzle",
+    "辛亥巷戰": "action-racing",
+    "朝日速遞": "action-racing",
+    "峠・殘光": "action-racing",
+    "煙雨孤行": "rpg",
+    "Dodge Rush 熱鬥躲避球": "family",
+    "隱色 HideHue": "family",
+    "星隕神域 Aetherfall": "rpg",
   });
 });
 
