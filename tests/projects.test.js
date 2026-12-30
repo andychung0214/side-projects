@@ -14,8 +14,8 @@ test("遊戲頁籤順序固定", () => {
 });
 
 test("工具頁籤順序固定", () => {
-  assert.deepEqual(TOOL_TABS.map((tab) => tab.id), ["bicycle"]);
-  assert.deepEqual(TOOL_TABS.map((tab) => tab.label), ["自転車"]);
+  assert.deepEqual(TOOL_TABS.map((tab) => tab.id), ["bicycle", "other"]);
+  assert.deepEqual(TOOL_TABS.map((tab) => tab.label), ["自転車", "其他工具"]);
 });
 
 test("包含四個入口分類", () => {
@@ -24,8 +24,8 @@ test("包含四個入口分類", () => {
   assert.deepEqual(PROJECT_CATEGORIES.map((category) => category.title), ["親子益智遊戲廳", "實用工具研究所", "作品集", "數據報表分類"]);
 });
 
-test("包含 46 個指定專案與正確網址", () => {
-  assert.equal(PROJECTS.length, 46);
+test("包含 48 個指定專案與正確網址", () => {
+  assert.equal(PROJECTS.length, 48);
   assert.deepEqual(PROJECTS.map((project) => project.name), [
     "祭典賓果",
     "木間拉密",
@@ -56,6 +56,7 @@ test("包含 46 個指定專案與正確網址", () => {
     "Dodge Rush 熱鬥躲避球",
     "隱色 HideHue",
     "星隕神域 Aetherfall",
+    "小芽探險島",
     "狂輪誌",
     "疾輪工房",
     "紙翼圖鑑",
@@ -73,6 +74,7 @@ test("包含 46 個指定專案與正確網址", () => {
     "訂閱",
     "大阪馬拉松3D回放",
     "稜光數據工房",
+    "鍾狂的運動活動歷程",
   ]);
   assert.deepEqual(PROJECTS.map((project) => project.url), [
     "https://game.crownchung.tw/crown-bingo/",
@@ -104,6 +106,7 @@ test("包含 46 個指定專案與正確網址", () => {
     "https://andychung0214.github.io/dodge-rush/",
     "https://andychung0214.github.io/hidehue/",
     "https://andychung0214.github.io/aetherfall-rpg/",
+    "https://andychung0214.github.io/sprout-island/",
     "https://tool.crownchung.tw/crown-ride-atlas/#/home",
     "https://game.crownchung.tw/velo-atelier/",
     "https://tool.crownchung.tw/paper-flight-atlas/",
@@ -121,6 +124,7 @@ test("包含 46 個指定專案與正確網址", () => {
     "https://subscriptions.crownchung.tw/",
     "https://andychung0214.github.io/osaka-run-2026/?v=3b49407",
     "https://tool.crownchung.tw/prism-foundry",
+    "https://andychung0214.github.io/garmin-activity-history/",
   ]);
 });
 
@@ -141,7 +145,7 @@ test("資料驗證拒絕空白用途說明", () => {
   );
 });
 
-test("29 個遊戲連結分配至指定頁籤", () => {
+test("30 個遊戲連結分配至指定頁籤", () => {
   const gameTabByName = Object.fromEntries(
     PROJECTS
       .filter((project) => project.category === "game")
@@ -178,19 +182,26 @@ test("29 個遊戲連結分配至指定頁籤", () => {
     "Dodge Rush 熱鬥躲避球": "family",
     "隱色 HideHue": "family",
     "星隕神域 Aetherfall": "rpg",
+    "小芽探險島": "knowledge",
   });
 });
 
-test("工具連結依需求分配頁籤或保留未分頁", () => {
+test("工具連結全部分配到自転車或其他工具頁籤", () => {
   const toolTabByName = Object.fromEntries(
     PROJECTS
-      .filter((project) => project.category === "tool" && project.tab)
+      .filter((project) => project.category === "tool")
       .map((project) => [project.name, project.tab]),
   );
 
   assert.deepEqual(toolTabByName, {
     "狂輪誌": "bicycle",
     "疾輪工房": "bicycle",
+    "紙翼圖鑑": "other",
+    "去背": "other",
+    "台前桌球研習所": "other",
+    "曆見顧問案卷": "other",
+    "月下冷梗旅店": "other",
+    "秤心育兒指南": "other",
+    "迴身衣研所": "other",
   });
-  assert.equal(PROJECTS.find((project) => project.name === "迴身衣研所")?.tab, undefined);
 });

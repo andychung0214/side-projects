@@ -10,7 +10,7 @@ test("Google Analytics 緊接在 head 後方", () => {
   assert.match(html, /gtag\(\s*["']config["']\s*,\s*["']G-SSL74LQSNB["']\s*\)/);
 });
 
-test("首頁含四個分類與 46 個外部連結", () => {
+test("首頁含四個分類與 48 個外部連結", () => {
   assert.match(html, /鍾狂｜Side Projects/);
   assert.match(html, /親子益智遊戲廳/);
   assert.match(html, /實用工具研究所/);
@@ -22,11 +22,12 @@ test("首頁含四個分類與 46 個外部連結", () => {
   assert.match(html, /id="category-reports"/);
 
   const projectCardLinks = html.match(/class="project-card" href="https:\/\/[^\"]+"/g) ?? [];
-  assert.equal(projectCardLinks.length, 46);
-  assert.equal((html.match(/class="project-description"/g) ?? []).length, 46);
-  assert.match(html, /<strong>46<\/strong>\s*<span>PROJECT LINKS<\/span>/);
-  assert.match(html, /親子益智遊戲廳<br>29 LINKS/);
+  assert.equal(projectCardLinks.length, 48);
+  assert.equal((html.match(/class="project-description"/g) ?? []).length, 48);
+  assert.match(html, /<strong>48<\/strong>\s*<span>PROJECT LINKS<\/span>/);
+  assert.match(html, /親子益智遊戲廳<br>30 LINKS/);
   assert.match(html, /作品集<br>07 LINKS/);
+  assert.match(html, /數據報表分類<br>02 LINKS/);
   assert.match(html, /稜光數據工房/);
   assert.match(html, /href="https:\/\/tool\.crownchung\.tw\/prism-foundry"/);
   assert.match(html, /月影九宮/);

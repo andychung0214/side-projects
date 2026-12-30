@@ -17,6 +17,7 @@ export const GAME_TABS = Object.freeze([
 
 export const TOOL_TABS = Object.freeze([
   { id: "bicycle", label: "自転車" },
+  { id: "other", label: "其他工具" },
 ]);
 
 export const CATEGORY_TABS = Object.freeze({
@@ -258,6 +259,14 @@ export const PROJECTS = Object.freeze([
     url: "https://andychung0214.github.io/aetherfall-rpg/",
   },
   {
+    id: "sprout-island",
+    category: "game",
+    tab: "knowledge",
+    name: "小芽探險島",
+    description: "適合 2～8 歲，透過遊戲探索英語、數學與科學",
+    url: "https://andychung0214.github.io/sprout-island/",
+  },
+  {
     id: "crown-ride-atlas",
     category: "tool",
     tab: "bicycle",
@@ -276,6 +285,7 @@ export const PROJECTS = Object.freeze([
   {
     id: "paper-flight-atlas",
     category: "tool",
+    tab: "other",
     name: "紙翼圖鑑",
     description: "紙飛機摺法與飛行知識圖鑑",
     url: "https://tool.crownchung.tw/paper-flight-atlas/",
@@ -283,6 +293,7 @@ export const PROJECTS = Object.freeze([
   {
     id: "perfect-cut",
     category: "tool",
+    tab: "other",
     name: "去背",
     description: "快速移除圖片背景的影像工具",
     url: "https://tool.crownchung.tw/perfect-cut/",
@@ -290,6 +301,7 @@ export const PROJECTS = Object.freeze([
   {
     id: "tableside",
     category: "tool",
+    tab: "other",
     name: "台前桌球研習所",
     description: "桌球技巧、訓練與教學資源入口",
     url: "https://tool.crownchung.tw/tableside/",
@@ -297,6 +309,7 @@ export const PROJECTS = Object.freeze([
   {
     id: "koyomi-consult",
     category: "tool",
+    tab: "other",
     name: "曆見顧問案卷",
     description: "命理顧問諮詢與案例整理入口",
     url: "https://tool.crownchung.tw/koyomi-consult/",
@@ -304,6 +317,7 @@ export const PROJECTS = Object.freeze([
   {
     id: "moonlit-punchline",
     category: "tool",
+    tab: "other",
     name: "月下冷梗旅店",
     description: "冷笑話與冷梗收藏瀏覽入口",
     url: "https://tool.crownchung.tw/moonlit-punchline/",
@@ -311,6 +325,7 @@ export const PROJECTS = Object.freeze([
   {
     id: "libra-family-compass",
     category: "tool",
+    tab: "other",
     name: "秤心育兒指南",
     description: "親子育兒資訊與家庭平衡指南",
     url: "https://tool.crownchung.tw/libra-family-compass",
@@ -318,6 +333,7 @@ export const PROJECTS = Object.freeze([
   {
     id: "mawari-atelier",
     category: "tool",
+    tab: "other",
     name: "迴身衣研所",
     description: "衣著與生活風格整理實驗室",
     url: "https://tool.crownchung.tw/mawari-atelier/",
@@ -377,6 +393,13 @@ export const PROJECTS = Object.freeze([
     name: "稜光數據工房",
     description: "數據報表整理與視覺化分析工具",
     url: "https://tool.crownchung.tw/prism-foundry",
+  },
+  {
+    id: "garmin-activity-history",
+    category: "reports",
+    name: "鍾狂的運動活動歷程",
+    description: "瀏覽 Garmin 跑步與騎乘紀錄、GPS 軌跡及統計圖表",
+    url: "https://andychung0214.github.io/garmin-activity-history/",
   },
 ]);
 

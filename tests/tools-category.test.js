@@ -13,24 +13,17 @@ test("實用工具研究所顯示秤心育兒指南", () => {
   assert.match(toolSection, /href="https:\/\/tool\.crownchung\.tw\/libra-family-compass"[\s\S]*秤心育兒指南/);
 });
 
-test("實用工具研究所的自転車頁籤只顯示兩個單車入口", () => {
+test("實用工具研究所將單車和其他工具分在兩個獨立面板", () => {
   const rendered = renderProjectSections(PROJECT_CATEGORIES, PROJECTS);
-  const toolSectionStart = rendered.indexOf('id="category-tool"');
-  const reportsSectionStart = rendered.indexOf('id="category-reports"');
-  const toolSection = rendered.slice(toolSectionStart, reportsSectionStart);
-  const bicyclePanelStart = toolSection.indexOf('id="tool-panel-bicycle"');
-  const ungroupedStart = toolSection.indexOf('data-ungrouped-projects="tool"');
-  const bicyclePanel = toolSection.slice(bicyclePanelStart, ungroupedStart);
+  const toolSection = rendered.split('id="category-tool"')[1].split("</section>")[0];
+  const panelNames = (id) => {
+    const panel = toolSection.split(`id="tool-panel-${id}"`)[1]?.split("</div>")[0] ?? "";
+    return [...panel.matchAll(/<strong>([^<]+)<\/strong>/g)].map((match) => match[1]);
+  };
 
-  assert.match(toolSection, /data-category-tabs="tool"/);
-  assert.match(toolSection, /自転車/);
-  assert.match(bicyclePanel, /狂輪誌/);
-  assert.match(bicyclePanel, /疾輪工房/);
-  assert.doesNotMatch(bicyclePanel, /紙翼圖鑑|去背|台前桌球研習所|曆見顧問案卷|月下冷梗旅店|秤心育兒指南|迴身衣研所/);
-
-  const ungroupedProjectsStart = toolSection.indexOf('data-ungrouped-projects="tool"');
-  const ungroupedProjects = toolSection.slice(ungroupedProjectsStart);
-  for (const name of ["紙翼圖鑑", "去背", "台前桌球研習所", "曆見顧問案卷", "月下冷梗旅店", "秤心育兒指南", "迴身衣研所"]) {
-    assert.match(ungroupedProjects, new RegExp(name));
-  }
+  assert.match(toolSection, /aria-controls="tool-panel-bicycle"[^>]*>自転車<\/button>/);
+  assert.match(toolSection, /aria-controls="tool-panel-other"[^>]*>其他工具<\/button>/);
+  assert.deepEqual(panelNames("bicycle"), ["狂輪誌", "疾輪工房"]);
+  assert.deepEqual(panelNames("other"), ["紙翼圖鑑", "去背", "台前桌球研習所", "曆見顧問案卷", "月下冷梗旅店", "秤心育兒指南", "迴身衣研所"]);
+  assert.doesNotMatch(toolSection, /data-ungrouped-projects="tool"/);
 });
